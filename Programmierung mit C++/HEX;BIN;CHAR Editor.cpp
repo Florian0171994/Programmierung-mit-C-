@@ -78,6 +78,12 @@ bool Wertbearbeiten(vector<unsigned char>& dateiInhalt, bool& dateiBearbeitet) /
 	cout << "Du hast Wert bearbeiten ausgewaehlt!\n"; // Anzahl der Bytes wird ausgegeben
 	cout << "Anzahl vorhandener Bytes: " << dateiInhalt.size() << "\n"; // Anzahl der Bytes wird ausgegeben
 
+	if (dateiInhalt.empty())
+	{
+		cout << "Datei ist leer! Keine Bytes zum Bearbeiten vorhanden!\n";
+		return false;
+	}
+
 	int position; // Position des Bytes, das bearbeitet werden soll
 	string neuerWert; // Neuer Wert, der an der Position des Bytes gespeichert werden soll
 	string weiterPosition; // Variable, die überprüft, ob der Benutzer weitere Positionen bearbeiten möchte
@@ -126,7 +132,7 @@ bool Wertbearbeiten(vector<unsigned char>& dateiInhalt, bool& dateiBearbeitet) /
 				if (neuerWert.size() != 2 ||
 					neuerWert.find_first_not_of("0123456789ABCDEFabcdef") != string::npos)
 				{
-					cout << "Bitte einen gültigen HEX-Wert eingeben!\n";
+					cout << "Bitte einen gueltigen HEX-Wert eingeben!\n";
 				}
 			} while (neuerWert.size() != 2 || neuerWert.find_first_not_of("0123456789ABCDEFabcdef") != string::npos);
 			dateiInhalt[position] = static_cast<unsigned char>(stoi(neuerWert, nullptr, 16));
@@ -139,7 +145,7 @@ bool Wertbearbeiten(vector<unsigned char>& dateiInhalt, bool& dateiBearbeitet) /
 				getline(cin, neuerWert);
 				if (neuerWert.size() != 8 || neuerWert.find_first_not_of("01") != string::npos)
 				{
-					cout << "Bitte einen gültigen BIN-Wert eingeben!\n";
+					cout << "Bitte einen gueltigen BIN-Wert eingeben!\n";
 				}
 			} while (neuerWert.size() != 8 || neuerWert.find_first_not_of("01") != string::npos);
 			dateiInhalt[position] = static_cast<unsigned char>(stoi(neuerWert, nullptr, 2));
@@ -167,13 +173,13 @@ bool Wertbearbeiten(vector<unsigned char>& dateiInhalt, bool& dateiBearbeitet) /
 		Dateiinhaltanzeigen(dateiInhalt);
 		do
 		{
-			cout << "\nWeitere Positon bearbeiten?\n";
+			cout << "\nWeitere Position bearbeiten?\n";
 			cout << "(J)Ja\n";
 			cout << "(N) Nein\n";
 			getline(cin, weiterPosition);
 			if (weiterPosition != "J" && weiterPosition != "N")
 			{
-				cout << "Falsch Eingabe! Bitte J oder N waehlen!\n";
+				cout << "Falsche Eingabe! Bitte J oder N waehlen!\n";
 			}
 		} while (weiterPosition != "J" && weiterPosition != "N");
 	} while (weiterPosition == "J");
